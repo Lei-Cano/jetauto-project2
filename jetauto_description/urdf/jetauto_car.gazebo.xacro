@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<robot name="jetauto_car" xmlns:xacro="http://ros.org/wiki/xacro">
+    <!-- VelocityControl: stable holonomic body motion (x, y strafe, yaw) -->
+    <gazebo>
+        <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+            <topic>/cmd_vel</topic>
+        </plugin>
+    </gazebo>
+
+    <!-- OdometryPublisher: publishes pose so closed-loop control can measure progress -->
+    <gazebo>
+        <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+            <odom_frame>odom</odom_frame>
+            <robot_base_frame>base_footprint</robot_base_frame>
+            <odom_publish_frequency>30</odom_publish_frequency>
+            <dimensions>3</dimensions>
+            <odom_topic>/model/jetauto/odometry</odom_topic>
+        </plugin>
+    </gazebo>
+
+    <gazebo>
+        <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+        </plugin>
+    </gazebo>
+
+    <xacro:macro name="model_color" params="link_name color_name">
+        <gazebo reference="${link_name}">
+            <material>Gazebo/${color_name}</material>
+            <turnGravityOff>false</turnGravityOff>
+        </gazebo>
+    </xacro:macro>
+
+    <xacro:model_color link_name="base_link"             color_name="green"/>
+    <xacro:model_color link_name="lidar_link"            color_name="black"/>
+    <xacro:model_color link_name="back_shell_link"       color_name="black"/>
+    <xacro:model_color link_name="wheel_right_front_link" color_name="black"/>
+    <xacro:model_color link_name="wheel_left_front_link"  color_name="black"/>
+    <xacro:model_color link_name="wheel_right_back_link"  color_name="black"/>
+    <xacro:model_color link_name="wheel_left_back_link"   color_name="black"/>
+    <xacro:model_color link_name="mic_link"              color_name="black"/>
+    <xacro:model_color link_name="speaker_link"          color_name="black"/>
+</robot>
